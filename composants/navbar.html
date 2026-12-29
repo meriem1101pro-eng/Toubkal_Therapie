@@ -1,0 +1,97 @@
+<header class="navbar">
+  <div class="header-contenu">
+    <a href="index.html" class="logo-lien">
+      <img src="img/logo.png" alt="Logo Centre Toubkal Thérapie" class="logo-img">
+    </a>
+
+    <nav>
+      <ul>
+        <li><a href="index.html" class="nav-lien" data-page="accueil">Accueil</a></li>
+        <li><a href="services.html" class="nav-lien" data-page="services">Services</a></li>
+        <li><a href="praticiens.html" class="nav-lien" data-page="praticiens">Praticiens</a></li>
+        <li><a href="rendez-vous.html" class="nav-lien" data-page="rendez-vous">Prendre RDV</a></li>
+        <li><a href="gestion.html" class="nav-lien" data-page="gestion">Espace Gestionnaire</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-droite">
+      <span id="utilisateur-connecte" class="badge-utilisateur" hidden></span>
+      <button type="button" id="btn-connexion" class="btn btn-connexion">
+        Connexion
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Popup Connexion & Inscription -->
+<div id="modal-auth" class="modal-fond" hidden>
+  <div id="modal-boite" class="modal-boite">
+    <div class="modal-logo-cote">
+      <img src="img/logo.png" alt="Logo Centre Toubkal Thérapie" class="modal-logo-img">
+    </div>
+
+    <div class="modal-form-cote">
+      <div class="modal-onglets">
+        <button type="button" id="tab-connexion" class="onglet actif">
+          Connexion
+        </button>
+        <button type="button" id="tab-inscription" class="onglet">
+          Inscription
+        </button>
+      </div>
+
+      <form id="form-connexion" class="modal-form">
+        <div class="champ">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" placeholder="mariem@exemple.ma">
+        </div>
+        <div class="champ">
+          <label for="login-mdp">Mot de passe</label>
+          <input type="password" id="login-mdp" placeholder="Votre mot de passe">
+        </div>
+        <button type="submit" class="btn btn-principal btn-large">
+          Se connecter
+        </button>
+      </form>
+
+      <form id="form-inscription" class="modal-form" hidden>
+        <div class="grille-modal-form">
+          <div class="champ">
+            <label for="reg-nom">Nom</label>
+            <input type="text" id="reg-nom" placeholder="Ex : Benali">
+          </div>
+          <div class="champ">
+            <label for="reg-prenom">Prénom</label>
+            <input type="text" id="reg-prenom" placeholder="Ex : Salma">
+          </div>
+        </div>
+        <div class="champ">
+          <label for="reg-email">E-mail</label>
+          <input type="email" id="reg-email" placeholder="salma@exemple.ma">
+        </div>
+        <div class="grille-modal-form">
+          <div class="champ">
+            <label for="reg-telephone">Téléphone</label>
+            <input type="tel" id="reg-telephone" placeholder="0612345678">
+          </div>
+          <div class="champ">
+            <label for="reg-langue">Langue</label>
+            <select id="reg-langue">
+              <option value="fr">Français</option>
+              <option value="ar">Arabe</option>
+            </select>
+          </div>
+        </div>
+        <div class="champ">
+          <label for="reg-mdp">Mot de passe</label>
+          <input type="password" id="reg-mdp" placeholder="Créer un mot de passe">
+        </div>
+        <button type="submit" class="btn btn-principal btn-large">
+          Créer un compte
+        </button>
+      </form>
+
+      <p id="message-auth" class="message-retour" hidden></p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Gestionnaire · Centre Toubkal Thérapie</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/composants.js" defer></script>
+</head>
+<body data-page="gestion">
+  <div id="navbar-conteneur"></div>
+
+  <main>
+    <section id="gestion" class="page-section section">
+      <h2>Espace Gestionnaire &amp; Suivi</h2>
+      <p class="section-desc">
+        Suivi des rendez-vous (en_attente, confirmé, honoré, annulé, no_show),
+        création des séances et historique des notifications.
+      </p>
+
+      <div id="stats-centre" class="grille-stats">
+        <article class="carte-stat">
+          <span class="stat-label">Total RDV</span>
+          <strong id="stat-total" class="stat-valeur">0</strong>
+        </article>
+        <article class="carte-stat">
+          <span class="stat-label">Confirmés</span>
+          <strong id="stat-confirmes" class="stat-valeur">0</strong>
+        </article>
+        <article class="carte-stat">
+          <span class="stat-label">Honorés</span>
+          <strong id="stat-honores" class="stat-valeur">0</strong>
+        </article>
+        <article class="carte-stat">
+          <span class="stat-label">Recettes séances</span>
+          <strong id="stat-recettes" class="stat-valeur">0 DH</strong>
+        </article>
+      </div>
+
+      <div class="barre-filtres">
+        <label for="filtre-statut">Filtrer par statut :</label>
+        <select id="filtre-statut">
+          <option value="tous">Tous les statuts</option>
+          <option value="en_attente">En attente</option>
+          <option value="confirme">Confirmé</option>
+          <option value="honore">Honoré</option>
+          <option value="annule">Annulé</option>
+          <option value="no_show">No-show</option>
+        </select>
+      </div>
+
+      <p id="message-gestion" class="message-retour" hidden></p>
+
+      <div class="tableau-conteneur">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Patient</th>
+              <th>Service</th>
+              <th>Praticien</th>
+              <th>Date &amp; Heure</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="corps-rdv"></tbody>
+        </table>
+      </div>
+
+      <div class="sous-section">
+        <h3>Séances réalisées</h3>
+        <ul id="liste-seances" class="liste-simple"></ul>
+      </div>
+
+      <div class="sous-section">
+        <h3>Journal des notifications</h3>
+        <ul id="liste-notifications" class="liste-simple"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-conteneur"></div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prendre RDV · Centre Toubkal Thérapie</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/composants.js" defer></script>
+</head>
+<body data-page="rendez-vous">
+  <div id="navbar-conteneur"></div>
+
+  <main>
+    <section id="rendez-vous" class="page-section section">
+      <h2>Prendre un rendez-vous</h2>
+      <p class="section-desc">
+        Remplissez le formulaire ci-dessous. Le système vérifie la disponibilité
+        du praticien et vous envoie une confirmation.
+      </p>
+
+      <form id="form-rdv" class="formulaire">
+        <div class="grille-form">
+          <div class="champ">
+            <label for="nom">Nom</label>
+            <input type="text" id="nom" name="nom" placeholder="Ex : Benali">
+          </div>
+          <div class="champ">
+            <label for="prenom">Prénom</label>
+            <input type="text" id="prenom" name="prenom" placeholder="Ex : Salma">
+          </div>
+          <div class="champ">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="salma@exemple.ma">
+          </div>
+          <div class="champ">
+            <label for="telephone">Téléphone</label>
+            <input type="tel" id="telephone" name="telephone" placeholder="0612345678">
+          </div>
+          <div class="champ">
+            <label for="langue">Langue de notification</label>
+            <select id="langue" name="langue">
+              <option value="fr">Français (fr)</option>
+              <option value="ar">Arabe (ar)</option>
+            </select>
+          </div>
+          <div class="champ">
+            <label for="service">Service souhaité</label>
+            <select id="service" name="service"></select>
+          </div>
+          <div class="champ">
+            <label for="praticien">Praticien</label>
+            <select id="praticien" name="praticien"></select>
+          </div>
+          <div class="champ">
+            <label for="date-rdv">Date</label>
+            <input type="date" id="date-rdv" name="date-rdv">
+          </div>
+          <div class="champ">
+            <label for="heure-rdv">Heure de début</label>
+            <select id="heure-rdv" name="heure-rdv">
+              <option value="09:00">09:00</option>
+              <option value="10:00">10:00</option>
+              <option value="11:00">11:00</option>
+              <option value="14:00">14:00</option>
+              <option value="15:00">15:00</option>
+              <option value="16:00">16:00</option>
+              <option value="17:00">17:00</option>
+            </select>
+          </div>
+          <div class="champ">
+            <label for="source">Source</label>
+            <select id="source" name="source">
+              <option value="en_ligne">En ligne</option>
+              <option value="sur_place">Sur place (Accueil)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions-form">
+          <button type="submit" class="btn btn-principal">Confirmer la demande</button>
+          <button type="reset" class="btn btn-secondaire">Effacer</button>
+        </div>
+
+        <p id="chargement-rdv" class="message-info" hidden>
+          Vérification du créneau et envoi de la confirmation en cours...
+        </p>
+        <p id="message-rdv" class="message-retour" hidden></p>
+      </form>
+    </section>
+  </main>
+
+  <div id="footer-conteneur"></div>
+</body>
+</html>
