@@ -16,7 +16,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding-top: 82px;
+  padding-top: 118px;
 }
 
 /* Animations */
@@ -42,16 +42,73 @@ body {
   }
 }
 
-/* Navbar marron fixe */
-.navbar {
-  background: linear-gradient(135deg, #2a1207 0%, #4b2410 100%);
-  color: #ffffff;
-  padding: 12px 28px;
+/* Entête fixe (Top bar noire + Navbar marron) */
+.entete-fixe {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 20;
+}
+
+.top-navbar {
+  background-color: #0d0d0d;
+  color: #f5ebe0;
+  padding: 6px 28px;
+  border-bottom: 1px solid rgba(212, 168, 79, 0.25);
+  font-size: 0.85rem;
+}
+
+.top-contenu {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.top-bienvenue {
+  text-align: center;
+  color: #f3d078;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.top-langue {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.select-langue {
+  background-color: #1c1c1c;
+  color: #f5ebe0;
+  border: 1px solid rgba(212, 168, 79, 0.4);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.select-langue:focus {
+  outline: none;
+  border-color: #d4a84f;
+}
+
+/* Navbar marron */
+.navbar {
+  background: linear-gradient(135deg, #2a1207 0%, #4b2410 100%);
+  color: #ffffff;
+  padding: 12px 28px;
+  width: 100%;
   border-bottom: 1px solid rgba(212, 168, 79, 0.35);
   box-shadow: 0 4px 16px rgba(28, 12, 4, 0.3);
 }
@@ -123,9 +180,9 @@ nav ul {
 }
 
 .btn-connexion {
-  background-color: #3d1d0c;
+  background: transparent;
   color: #f5ebe0;
-  border: 1.5px solid rgba(212, 168, 79, 0.35);
+  border: 1.5px solid transparent;
   border-radius: 999px;
   padding: 8px 20px;
   font-size: 0.92rem;
@@ -134,7 +191,7 @@ nav ul {
 }
 
 .btn-connexion:hover {
-  background-color: #3d1d0c;
+  background: transparent;
   color: #f3d078;
   border-color: #d4a84f;
   transform: none;
@@ -516,53 +573,48 @@ th {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(44, 29, 20, 0.45);
-  backdrop-filter: blur(8px);
+  background-color: rgba(44, 29, 20, 0.5);
+  backdrop-filter: blur(10px);
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 16px;
+  gap: 48px;
+  padding: 24px;
   z-index: 50;
 }
 
 .modal-boite {
-  background-color: rgba(255, 255, 255, 0.88);
+  background-color: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(14px);
   border-radius: 16px;
-  border: 1px solid rgba(212, 168, 79, 0.35);
-  max-width: 720px;
+  border: 1px solid rgba(212, 168, 79, 0.4);
+  max-width: 540px;
   width: 100%;
-  display: flex;
-  overflow: hidden;
+  max-height: 90vh;
+  overflow-y: auto;
   box-shadow: 0 20px 50px rgba(28, 12, 4, 0.4);
   animation: apparitionModal 0.28s ease;
 }
 
-.modal-logo-cote {
-  background: transparent;
-  color: #5c2e14;
-  width: 40%;
-  padding: 32px 24px;
-  border-right: 1px solid #efe4d6;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-
 .modal-logo-img {
-  width: 210px;
-  max-width: 100%;
+  width: 310px;
+  max-width: 38vw;
   height: auto;
   background: none;
   padding: 0;
-  filter: drop-shadow(0 3px 10px rgba(92, 46, 20, 0.2));
+  filter: drop-shadow(0 6px 20px rgba(212, 168, 79, 0.4));
+  animation: apparitionModal 0.28s ease;
 }
 
 .modal-form-cote {
-  width: 62%;
+  width: 100%;
   padding: 30px 28px;
+}
+
+.modal-description {
+  font-size: 0.9rem;
+  color: #6b4e3d;
+  margin-bottom: 14px;
 }
 
 .modal-onglets {
@@ -594,8 +646,13 @@ th {
   border-bottom: 2px solid #d4a84f;
 }
 
+.modal-form .champ {
+  min-width: 0;
+}
+
 .modal-form .champ input,
 .modal-form .champ select {
+  width: 100%;
   background-color: #fcfaf7;
   border: 1px solid #e5d8c8;
   border-radius: 8px;
@@ -660,12 +717,13 @@ footer {
     flex-direction: column;
   }
 
-  .modal-boite {
+  .modal-fond {
     flex-direction: column;
+    gap: 20px;
   }
 
-  .modal-logo-cote,
-  .modal-form-cote {
-    width: 100%;
+  .modal-logo-img {
+    width: 180px;
+    max-width: 60vw;
   }
 }

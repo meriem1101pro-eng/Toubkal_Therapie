@@ -127,10 +127,24 @@ function initialiserModalAuth() {
   });
 }
 
+function initialiserLangue() {
+  const selectLangue = document.getElementById("select-langue");
+  const topBienvenue = document.getElementById("top-bienvenue");
+
+  selectLangue.addEventListener("change", () => {
+    if (selectLangue.value === "ar") {
+      topBienvenue.textContent = "مرحبا بكم";
+    } else {
+      topBienvenue.textContent = "Bienvenue";
+    }
+  });
+}
+
 async function initialiserLayout() {
   await chargerComposant("navbar-conteneur", "composants/navbar.html");
   await chargerComposant("footer-conteneur", "composants/footer.html");
   activerLienNavbar();
+  initialiserLangue();
   initialiserModalAuth();
 }
 

@@ -1,36 +1,53 @@
-<header class="navbar">
-  <div class="header-contenu">
-    <a href="index.html" class="logo-lien">
-      <img src="img/logo.png" alt="Logo Centre Toubkal Thérapie" class="logo-img">
-    </a>
-
-    <nav>
-      <ul>
-        <li><a href="index.html" class="nav-lien" data-page="accueil">Accueil</a></li>
-        <li><a href="services.html" class="nav-lien" data-page="services">Services</a></li>
-        <li><a href="praticiens.html" class="nav-lien" data-page="praticiens">Praticiens</a></li>
-        <li><a href="rendez-vous.html" class="nav-lien" data-page="rendez-vous">Prendre RDV</a></li>
-        <li><a href="gestion.html" class="nav-lien" data-page="gestion">Espace Gestionnaire</a></li>
-      </ul>
-    </nav>
-
-    <div class="nav-droite">
-      <span id="utilisateur-connecte" class="badge-utilisateur" hidden></span>
-      <button type="button" id="btn-connexion" class="btn btn-connexion">
-        Connexion
-      </button>
+<div class="entete-fixe">
+  <div class="top-navbar">
+    <div class="top-contenu">
+      <div class="top-gauche"></div>
+      <p id="top-bienvenue" class="top-bienvenue">Bienvenue</p>
+      <div class="top-langue">
+        <label for="select-langue" class="sr-only">Langue</label>
+        <select id="select-langue" class="select-langue">
+          <option value="fr">FR</option>
+          <option value="ar">AR</option>
+        </select>
+      </div>
     </div>
   </div>
-</header>
+
+  <header class="navbar">
+    <div class="header-contenu">
+      <a href="index.html" class="logo-lien">
+        <img src="img/logo.png" alt="Logo Centre Toubkal Thérapie" class="logo-img">
+      </a>
+
+      <nav>
+        <ul>
+          <li><a href="index.html" class="nav-lien" data-page="accueil">Accueil</a></li>
+          <li><a href="services.html" class="nav-lien" data-page="services">Services</a></li>
+          <li><a href="praticiens.html" class="nav-lien" data-page="praticiens">Praticiens</a></li>
+          <li><a href="rendez-vous.html" class="nav-lien" data-page="rendez-vous">Prendre RDV</a></li>
+          <li><a href="gestion.html" class="nav-lien" data-page="gestion">Espace Gestionnaire</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-droite">
+        <span id="utilisateur-connecte" class="badge-utilisateur" hidden></span>
+        <button type="button" id="btn-connexion" class="btn btn-connexion">
+          Connexion
+        </button>
+      </div>
+    </div>
+  </header>
+</div>
 
 <!-- Popup Connexion & Inscription -->
 <div id="modal-auth" class="modal-fond" hidden>
-  <div id="modal-boite" class="modal-boite">
-    <div class="modal-logo-cote">
-      <img src="img/logo.png" alt="Logo Centre Toubkal Thérapie" class="modal-logo-img">
-    </div>
+  <img src="img/logo.png" alt="Logo Centre Toubkal Thérapie" class="modal-logo-img">
 
+  <div id="modal-boite" class="modal-boite">
     <div class="modal-form-cote">
+      <p class="modal-description">
+        Connectez-vous ou créez votre compte Centre Toubkal Thérapie.
+      </p>
       <div class="modal-onglets">
         <button type="button" id="tab-connexion" class="onglet actif">
           Connexion
